@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import useProducts from "../Hooks/useProducts";
 
 const Apps = () => {
+  const [search, setSearch] = useState("");
   const { apps, loading, error } = useProducts();
-  const featuredApps = apps;
+  const term = search.trim().toLocaleLowerCase();
+  const searchedApps = term
+    ? apps.filter((app) => app.title.toLocaleLowerCase().includes(term))
+    : apps;
   return (
     <div>
       <div className="flex justify-center flex-col items-center pt-15">
@@ -12,12 +16,22 @@ const Apps = () => {
           Explore All Trending Apps on the Market developed by us
         </p>
       </div>
-      <div className="flex justify-between py-5 items-center">
-        <h1 className="text-2xl font-semibold">(23) Apps Found</h1>
-        <button className="btn btn-outline text-[#627382] ">Search Apps</button>
+      <div className="flex justify-between py-5 items-center px-20">
+        <h1 className="text-2xl font-semibold">
+          ({searchedApps.length}) Apps Found
+        </h1>
+        <label>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="input"
+            type="search"
+            placeholder="Seach Apps"
+          />
+        </label>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 gap-6">
-        {featuredApps.map((app) => (
+        {searchedApps.map((app) => (
           <div className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out">
             <figure className="px-2 py-4 m-4 w-full object-cover ">
               <img src={app.image} alt={app.title} className="rounded-xl" />
