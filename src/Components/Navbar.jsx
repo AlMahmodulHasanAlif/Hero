@@ -49,7 +49,7 @@ const Navbar = () => {
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="products">Apps</Link>
+            <Link to="apps">Apps</Link>
           </li>
           <li>
             <Link to="installed">Installation</Link>

@@ -1,0 +1,218 @@
+[
+  {
+    "image": "https://i.ibb.co.com/fz5T3TQW/image.png",
+    "title": "Snapgram",
+    "companyName": "PixelWorks Ltd.",
+    "id": 1,
+    "description": "Capture, edit, and instantly share your favorite moments with friends using smart filters and effects.",
+    "size": 86,
+    "reviews": 15800,
+    "ratingAvg": 4.6,
+    "downloads": 52,
+    "ratings": [
+      { "name": "1 star", "count": 420 },
+      { "name": "2 star", "count": 800 },
+      { "name": "3 star", "count": 1400 },
+      { "name": "4 star", "count": 3200 },
+      { "name": "5 star", "count": 9980 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/qFC79rFP/image.png",
+    "title": "FitPulse",
+    "companyName": "ActiveMind Inc.",
+    "id": 2,
+    "description": "Track workouts, calories, and steps with real-time fitness insights powered by AI recommendations.",
+    "size": 108,
+    "reviews": 10100,
+    "ratingAvg": 4.3,
+    "downloads": 2400000,
+    "ratings": [
+      { "name": "1 star", "count": 650 },
+      { "name": "2 star", "count": 900 },
+      { "name": "3 star", "count": 1200 },
+      { "name": "4 star", "count": 2800 },
+      { "name": "5 star", "count": 5550 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/cS11ptmY/image.png",
+    "title": "TaskHero",
+    "companyName": "BrightApps Co.",
+    "id": 3,
+    "description": "Organize your day and manage projects effortlessly with smart reminders and progress tracking.",
+    "size": 72,
+    "reviews": 6900,
+    "ratingAvg": 4.5,
+    "downloads": 1350000,
+    "ratings": [
+      { "name": "1 star", "count": 230 },
+      { "name": "2 star", "count": 400 },
+      { "name": "3 star", "count": 850 },
+      { "name": "4 star", "count": 2200 },
+      { "name": "5 star", "count": 3220 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/KjL8JG0B/image.png",
+    "title": "MusicFlow",
+    "companyName": "RhythmSoft",
+    "id": 4,
+    "description": "Stream millions of songs, explore playlists, and discover trending music in one place.",
+    "size": 132,
+    "reviews": 40200,
+    "ratingAvg": 4.7,
+    "downloads": 10200000,
+    "ratings": [
+      { "name": "1 star", "count": 1100 },
+      { "name": "2 star", "count": 2100 },
+      { "name": "3 star", "count": 3900 },
+      { "name": "4 star", "count": 9700 },
+      { "name": "5 star", "count": 23300 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/jv5MtqzL/image.png",
+    "title": "Learnio",
+    "companyName": "EduNova",
+    "id": 5,
+    "description": "Learn coding, design, and business with bite-sized video lessons and interactive challenges.",
+    "size": 165,
+    "reviews": 12500,
+    "ratingAvg": 4.4,
+    "downloads": 2900000,
+    "ratings": [
+      { "name": "1 star", "count": 800 },
+      { "name": "2 star", "count": 1000 },
+      { "name": "3 star", "count": 1600 },
+      { "name": "4 star", "count": 3100 },
+      { "name": "5 star", "count": 6000 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/5hZt9wxF/image.png",
+    "title": "BudgetMate",
+    "companyName": "SmartTrack Ltd.",
+    "id": 6,
+    "description": "Manage your finances easily, track expenses, and set goals with insightful budget analytics.",
+    "size": 92,
+    "reviews": 7500,
+    "ratingAvg": 4.2,
+    "downloads": 1100000,
+    "ratings": [
+      { "name": "1 star", "count": 450 },
+      { "name": "2 star", "count": 700 },
+      { "name": "3 star", "count": 1600 },
+      { "name": "4 star", "count": 2400 },
+      { "name": "5 star", "count": 2350 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/XxxznXMQ/image.png",
+    "title": "Langify",
+    "companyName": "GlobeTech",
+    "id": 7,
+    "description": "Learn new languages using AI tutors, pronunciation correction, and gamified lessons.",
+    "size": 145,
+    "reviews": 9100,
+    "ratingAvg": 4.5,
+    "downloads": 3000000,
+    "ratings": [
+      { "name": "1 star", "count": 300 },
+      { "name": "2 star", "count": 700 },
+      { "name": "3 star", "count": 1200 },
+      { "name": "4 star", "count": 2800 },
+      { "name": "5 star", "count": 4100 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/s9TTDS65/image.png",
+    "title": "Travelio",
+    "companyName": "SkyMap Technologies",
+    "id": 8,
+    "description": "Plan trips, find cheap flights, and explore hidden travel destinations worldwide with smart suggestions.",
+    "size": 148,
+    "reviews": 14900,
+    "ratingAvg": 4.6,
+    "downloads": 4600000,
+    "ratings": [
+      { "name": "1 star", "count": 580 },
+      { "name": "2 star", "count": 1000 },
+      { "name": "3 star", "count": 1500 },
+      { "name": "4 star", "count": 3300 },
+      { "name": "5 star", "count": 8500 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/d0zSCZnW/image.png",
+    "title": "MediScan",
+    "companyName": "HealthAI Labs",
+    "id": 9,
+    "description": "AI-powered health scanner that helps you analyze symptoms and provides trusted medical insights.",
+    "size": 128,
+    "reviews": 17800,
+    "ratingAvg": 4.7,
+    "downloads": 5200000,
+    "ratings": [
+      { "name": "1 star", "count": 410 },
+      { "name": "2 star", "count": 700 },
+      { "name": "3 star", "count": 1400 },
+      { "name": "4 star", "count": 3700 },
+      { "name": "5 star", "count": 9590 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/KpmhkzSt/image.png",
+    "title": "PhotoCraft",
+    "companyName": "VisionPix Studio",
+    "id": 10,
+    "description": "Create stunning AI-generated photos, art, and designs using your imagination and prompts.",
+    "size": 190,
+    "reviews": 23500,
+    "ratingAvg": 4.8,
+    "downloads": 8700000,
+    "ratings": [
+      { "name": "1 star", "count": 560 },
+      { "name": "2 star", "count": 800 },
+      { "name": "3 star", "count": 1300 },
+      { "name": "4 star", "count": 4000 },
+      { "name": "5 star", "count": 16700 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/B21MKZqm/image.png",
+    "title": "NoteEase",
+    "companyName": "PaperLite",
+    "id": 11,
+    "description": "Take notes, sketch ideas, and sync your documents across all your devices effortlessly.",
+    "size": 104,
+    "reviews": 6200,
+    "ratingAvg": 4.3,
+    "downloads": 1200,
+    "ratings": [
+      { "name": "1 star", "count": 350 },
+      { "name": "2 star", "count": 600 },
+      { "name": "3 star", "count": 900 },
+      { "name": "4 star", "count": 2200 },
+      { "name": "5 star", "count": 2150 }
+    ]
+  },
+  {
+    "image": "https://i.ibb.co.com/PsVkDpQy/image.png",
+    "title": "SafeVault",
+    "companyName": "CyberGuard Systems",
+    "id": 12,
+    "description": "Protect your passwords, files, and personal data with enterprise-grade encryption and cloud backup.",
+    "size": 118,
+    "reviews": 8700,
+    "ratingAvg": 4.5,
+    "downloads": 2300000,
+    "ratings": [
+      { "name": "1 star", "count": 420 },
+      { "name": "2 star", "count": 780 },
+      { "name": "3 star", "count": 1150 },
+      { "name": "4 star", "count": 2600 },
+      { "name": "5 star", "count": 3750 }
+    ]
+  }
+]
