@@ -17,7 +17,19 @@ const AppDetails = () => {
     downloads,
   } = app;
   const handleInstall = () => {
-    localStorage.setItem('installed', JSON.stringify(app));
+    let updateList = [];
+    const existingList = JSON.parse(localStorage.getItem("installed"));
+    if (existingList) {
+      const isDuplicate = existingList.some((p) => p.id === app.id);
+      if (isDuplicate) {
+        return alert("Already Installed");
+      }
+      updateList = [...existingList, app];
+    } else {
+      updateList.push(app);
+    }
+    localStorage.setItem("installed", JSON.stringify(updateList));
+    alert("installing");
   };
   return (
     <div>
@@ -84,7 +96,7 @@ const AppDetails = () => {
             </div>
           </div>
           <div>
-            <button onClick={handleInstall()} className="btn btn-primary">
+            <button onClick={() => handleInstall()} className="btn btn-primary">
               Install
             </button>
           </div>
