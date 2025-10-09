@@ -1,6 +1,6 @@
 import React from "react";
-import { Link, useLoaderData } from "react-router";
 import useProducts from "../Hooks/useProducts";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   const { apps, loading, error } = useProducts();
@@ -15,7 +15,11 @@ const Home = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 gap-6">
         {featuredApps.map((app) => (
-          <div className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out">
+          <Link
+            key={app.id}
+            to={`/appDetails/ ${app.id}`}
+            className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out"
+          >
             <figure className="px-2 py-4 bg-gray-100 w-full object-cover ">
               <img src={app.image} alt={app.title} className="rounded-xl" />
             </figure>
@@ -32,7 +36,7 @@ const Home = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="flex justify-center">

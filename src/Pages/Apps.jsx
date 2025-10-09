@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import useProducts from "../Hooks/useProducts";
+import { Link } from "react-router";
 
 const Apps = () => {
   const [search, setSearch] = useState("");
@@ -32,24 +33,29 @@ const Apps = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 gap-6">
         {searchedApps.map((app) => (
-          <div className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out">
-            <figure className="px-2 py-4 m-4 w-full object-cover ">
-              <img src={app.image} alt={app.title} className="rounded-xl" />
-            </figure>
-            <div className="card-body items-center text-center">
-              <h2 className="card-title">{app.title}</h2>
-              <div className="flex justify-between gap-30">
-                <div className="flex gap-1">
-                  <p>iocn</p>
-                  <p>{app.downloads}</p>
-                </div>
-                <div className="flex gap-1">
-                  <p>iocn</p>
-                  <p>{app.ratingAvg}</p>
+          <Link
+            key={app.id}
+            to={`/appDetails/ ${app.id}`}
+          >
+            <div className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out">
+              <figure className="px-2 py-4 m-4 w-full object-cover ">
+                <img src={app.image} alt={app.title} className="rounded-xl" />
+              </figure>
+              <div className="card-body items-center text-center">
+                <h2 className="card-title">{app.title}</h2>
+                <div className="flex justify-between gap-30">
+                  <div className="flex gap-1">
+                    <p>iocn</p>
+                    <p>{app.downloads}</p>
+                  </div>
+                  <div className="flex gap-1">
+                    <p>iocn</p>
+                    <p>{app.ratingAvg}</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
