@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 const Installed = () => {
-  const [sortOrder, setSortOrder] = useState([]);
+  const [sortOrder, setSortOrder] = useState("");
   const [installedApp, setInstalledApp] = useState([]);
   useEffect(() => {
     const installedList = JSON.parse(localStorage.getItem("installed"));
@@ -9,6 +9,40 @@ const Installed = () => {
       setInstalledApp(installedList);
     }
   }, []);
+
+  const sortedItem = () => {
+    const parseDownloads = (value) => {
+      const lower = value.toLowerCase();
+
+      if (lower.includes("k")) {
+        return parseFloat(lower.split("k").join("")) * 1000;
+      } else if (lower.includes("m")) {
+        return parseFloat(lower.split("m").join("")) * 1000000;
+      } else {
+        return parseFloat(lower);
+      }
+    };
+
+    if (sortOrder === "dsc") {
+      return [...installedApp].sort(
+        (a, b) => parseDownloads(a.downloads) - parseDownloads(b.downloads)
+      );
+    } else if (sortOrder === "asc") {
+      return [...installedApp].sort(
+        (a, b) => parseDownloads(b.downloads) - parseDownloads(a.downloads)
+      );
+    } else {
+      return installedApp;
+    }
+  };
+
+  const handleUninstall = (id) => {
+    const existingList = JSON.parse(localStorage.getItem("installed"));
+    let updateList = existingList.filter((p) => p.id !== id);
+    localStorage.setItem("installed", JSON.stringify(updateList));
+    setInstalledApp(updateList);
+  };
+
   return (
     <div>
       <div className="flex justify-center flex-col items-center pt-15">
@@ -34,7 +68,7 @@ const Installed = () => {
         </label>
       </div>
       <div className="space-y-3">
-        {installedApp.map((p) => (
+        {sortedItem().map((p) => (
           <div key={p.id} className="card card-side bg-base-100 shadow border">
             <figure>
               <img
@@ -51,7 +85,12 @@ const Installed = () => {
               </p>
             </div>
             <div className="pr-4 flex items-center gap-3">
-              <div className="font-semibold">remove Item</div>
+              <button
+                onClick={() => handleUninstall(p.id)}
+                className="btn btn-primary"
+              >
+                Uninstall
+              </button>
             </div>
           </div>
         ))}
