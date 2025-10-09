@@ -6,7 +6,7 @@ const Home = () => {
   const { apps, loading, error } = useProducts();
   const featuredApps = apps.slice(0, 8);
   return (
-    <div>
+    <div className="bg-gray-100">
       <div className="flex justify-center flex-col items-center pt-15">
         <h1 className="font-bold text-[3rem]">Trending Apps</h1>
         <p className="text-[1.25rem] text-[#627382]">
@@ -20,7 +20,7 @@ const Home = () => {
             to={`/appDetails/ ${app.id}`}
             className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out"
           >
-            <figure className="px-2 py-4 bg-gray-100 w-full object-cover ">
+            <figure className="m-4 bg-gray-100 object-cover ">
               <img src={app.image} alt={app.title} className="rounded-xl" />
             </figure>
             <div className="card-body items-center text-center">
