@@ -1,6 +1,7 @@
 import React from "react";
 import { useParams } from "react-router";
 import useProducts from "../Hooks/useProducts";
+import RatingsChart from "./RatingsChart";
 
 const AppDetails = () => {
   const { id } = useParams();
@@ -102,6 +103,7 @@ const AppDetails = () => {
           </div>
         </div>
       </div>
+            <RatingsChart ratings={app.ratings}/>
     </div>
   );
 };
