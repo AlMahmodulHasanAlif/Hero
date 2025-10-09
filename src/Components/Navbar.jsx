@@ -1,4 +1,5 @@
 import React from "react";
+import { FaGithub } from "react-icons/fa";
 import { Link } from "react-router";
 import logo from "../assets/logo.png";
 import { NavLink } from "react-router-dom";
@@ -112,8 +113,12 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <a href="https://github.com/AlMahmodulHasanAlif" className="btn">
-          Contribute
+        <a
+          href="https://github.com/AlMahmodulHasanAlif"
+          target="_blank"
+          className="btn text-white bg-gradient-to-r from-[#632EE3] to-[#9F62F2] "
+        >
+         <FaGithub/> Contribute
         </a>
       </div>
     </div>
