@@ -8,13 +8,13 @@ const Home = () => {
   const featuredApps = apps.slice(0, 8);
   return (
     <div className="bg-gray-100">
-      <div className="flex justify-center flex-col items-center pt-15">
+      <div className="flex justify-center flex-col items-center pt-10">
         <h1 className="font-bold text-[3rem]">Trending Apps</h1>
         <p className="text-[1.25rem] text-[#627382]">
           Explore All Trending Apps on the Market developed by us
         </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 pt-15 px-20 gap-6 pb-10">
         {featuredApps.map((app) => (
           <Link
             key={app.id}
@@ -30,7 +30,7 @@ const Home = () => {
             </figure>
             <div className="card-body items-center text-center">
               <h2 className="card-title">{app.title}</h2>
-              <div className="flex gap-40">
+              <div className="flex gap-40 max-w-sm">
                 <div className="flex gap-1 items-center bg-[#F1F5E8] text-[#00D390] py-1.5 px-2 rounded-sm">
                   <FaDownload />
                   <p>{app.downloads}</p>
@@ -44,8 +44,11 @@ const Home = () => {
           </Link>
         ))}
       </div>
-      <div className="flex justify-center">
-        <Link className="flex justify-center btn btn-primary" to="/apps">
+      <div className="flex justify-center pb-15">
+        <Link
+          className="flex justify-center bg-gradient-to-r from-[#632EE3] to-[#9F62F2] px-8 py-3 rounded-sm text-white"
+          to="/apps"
+        >
           Show All
         </Link>
       </div>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import useProducts from "../Hooks/useProducts";
 import { Link } from "react-router";
+import { FaDownload } from "react-icons/fa";
 
 const Apps = () => {
   const [search, setSearch] = useState("");
@@ -36,22 +37,25 @@ const Apps = () => {
           <Link
             key={app.id}
             to={`/appDetails/ ${app.id}`}
+            className="card bg-base-100 shadow-sm hover:scale-105 transition ease-in-out"
           >
-            <div className="card bg-base-100 h-77 shadow-sm hover:scale-105 transition ease-in-out">
-              <figure className="px-2 py-4 m-4 w-full object-cover ">
-                <img src={app.image} alt={app.title} className="rounded-xl" />
-              </figure>
-              <div className="card-body items-center text-center">
-                <h2 className="card-title">{app.title}</h2>
-                <div className="flex justify-between gap-30">
-                  <div className="flex gap-1">
-                    <p>iocn</p>
-                    <p>{app.downloads}</p>
-                  </div>
-                  <div className="flex gap-1">
-                    <p>iocn</p>
-                    <p>{app.ratingAvg}</p>
-                  </div>
+            <figure className="object-cover rounded-2xl p-4 pb-0">
+              <img
+                src={app.image}
+                alt={app.title}
+                className="rounded-xl h-65 w-70"
+              />
+            </figure>
+            <div className="card-body items-center text-center">
+              <h2 className="card-title">{app.title}</h2>
+              <div className="flex gap-40">
+                <div className="flex gap-1 items-center bg-[#F1F5E8] text-[#00D390] py-1.5 px-2 rounded-sm">
+                  <FaDownload />
+                  <p>{app.downloads}</p>
+                </div>
+                <div className="flex gap-1 items-center bg-[#FFF0E1] text-[#FF8811] py-1.5 px-2 rounded-sm">
+                  <span>⭐</span>
+                  <p className=""> {app.ratingAvg}</p>
                 </div>
               </div>
             </div>
