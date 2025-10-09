@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import logo from "../assets/logo.png";
+import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -29,13 +30,40 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <Link to="/">Home</Link>
+              <NavLink
+                to="/"
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-transparent bg-clip-text underline decoration-[#9F62F2] underline-offset-4 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"
+                    : ""
+                }
+              >
+                Home
+              </NavLink>
             </li>
             <li>
-              <Link to="products">Apps</Link>
+              <NavLink
+                to="apps"
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-transparent bg-clip-text underline decoration-[#9F62F2] underline-offset-4 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"
+                    : ""
+                }
+              >
+                Apps
+              </NavLink>
             </li>
             <li>
-              <Link to="installed">Installation</Link>
+              <NavLink
+                to="installed"
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-transparent bg-clip-text underline decoration-[#9F62F2] underline-offset-4 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"
+                    : ""
+                }
+              >
+                Installation
+              </NavLink>
             </li>
           </ul>
         </div>
@@ -46,18 +74,47 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal ">
           <li>
-            <Link to="/">Home</Link>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-transparent bg-clip-text underline decoration-[#9F62F2] underline-offset-4 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"
+                  : ""
+              }
+            >
+              Home
+            </NavLink>
           </li>
           <li>
-            <Link to="apps">Apps</Link>
+            <NavLink
+              to="apps"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-transparent bg-clip-text underline decoration-[#9F62F2] underline-offset-4 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"
+                  : ""
+              }
+            >
+              Apps
+            </NavLink>
           </li>
           <li>
-            <Link to="installed">Installation</Link>
+            <NavLink
+              to="installed"
+              className={({ isActive }) =>
+                isActive
+                  ? "text-transparent bg-clip-text underline decoration-[#9F62F2] underline-offset-4 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"
+                  : ""
+              }
+            >
+              Installation
+            </NavLink>
           </li>
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Contribute</a>
+        <a href="https://github.com/AlMahmodulHasanAlif" className="btn">
+          Contribute
+        </a>
       </div>
     </div>
   );
