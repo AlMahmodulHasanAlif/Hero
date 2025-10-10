@@ -2,9 +2,9 @@ import React from 'react';
 
 const Spinner = () => {
     return (
-        <div>
-            <h1>Spinner</h1>
-        </div>
+      <div>
+        <span className="loading loading-spinner text-primary"></span>
+      </div>
     );
 };
 
