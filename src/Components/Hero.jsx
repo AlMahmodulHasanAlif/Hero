@@ -1,5 +1,7 @@
 import React from "react";
 import hero from "../assets/hero.png";
+import { FaGooglePlay } from "react-icons/fa";
+import { IoLogoAppleAppstore } from "react-icons/io5";
 
 const Hero = () => {
   return (
@@ -21,9 +23,27 @@ const Hero = () => {
           make an impact
         </p>
       </div>
-      <div className=" text-center pb-8">
-        <a href="">Google Play</a>
-        <a href="">App Store</a>
+      <div className=" pb-8">
+        <div className="flex justify-center gap-2" href="">
+          <button
+            onClick={() =>
+              window.open("https://play.google.com/store/apps?hl=en", "_blank")
+            }
+            className="flex justify-center items-center gap-1 px-5 py-3 border border-gray-300 rounded-md"
+          >
+            <FaGooglePlay className="text-black text-center" />
+            Google Play
+          </button>
+          <button
+            onClick={() =>
+              window.open("https://www.apple.com/app-store/", "_blank")
+            }
+            className="flex justify-center items-center gap-1 px-5 py-3 border border-gray-300 rounded-md"
+          >
+            <IoLogoAppleAppstore className="text-black text-center text-xl" />
+            Google Play
+          </button>
+        </div>
       </div>
       <div>
         <img
@@ -31,6 +51,28 @@ const Hero = () => {
           src={hero}
           alt="hero section"
         />
+      </div>
+      <div className="p-15  bg-gradient-to-br from-[#632EE3] to-[#9F62F2] text-white">
+        <h2 className="font-bold text-5xl pb-10">
+          Trusted by Millions, Built for You{" "}
+        </h2>
+        <div className="flex justify-center gap-50">
+          <div className="flex flex-col gap-4">
+            <p>Total Downloads</p>
+            <h1>29.6M</h1>
+            <p>21% more than last month</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <p>Total Downloads</p>
+            <h1>29.6M</h1>
+            <p>21% more than last month</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <p>Total Downloads</p>
+            <h1>29.6M</h1>
+            <p>21% more than last month</p>
+          </div>
+        </div>
       </div>
     </div>
   );
