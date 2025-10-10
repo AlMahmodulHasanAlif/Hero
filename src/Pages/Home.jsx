@@ -12,7 +12,7 @@ const Home = () => {
       <Hero />
       <div className="flex justify-center flex-col items-center pt-10">
         <h1 className="font-bold text-[3rem]">Trending Apps</h1>
-        <p className="text-[1.25rem] text-[#627382]">
+        <p className="text-[1.25rem] text-[#627382] w-80 lg:w-full text-center">
           Explore All Trending Apps on the Market developed by us
         </p>
       </div>
