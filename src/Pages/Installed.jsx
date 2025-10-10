@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FaDownload } from "react-icons/fa";
+import NoApp from "./NoApp";
 
 const Installed = () => {
   const [sortOrder, setSortOrder] = useState("");
@@ -43,6 +44,16 @@ const Installed = () => {
     localStorage.setItem("installed", JSON.stringify(updateList));
     setInstalledApp(updateList);
   };
+  if (installedApp.length < 1) {
+    return (
+      <div className="text-center bg-gray-100">
+        <NoApp />
+        <p className="pb-10 font-semibold text-3xl">
+          No Installed app found
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-gray-100 px-20">
@@ -68,33 +79,40 @@ const Installed = () => {
           </select>
         </label>
       </div>
+
       <div className="space-y-3 pb-15">
         {sortedItem().map((p) => (
           <div key={p.id} className="card card-side bg-base-100 shadow ">
-            <figure>
-              <img
-                className="scale-70 w-30 rounded-2xl"
-                src={p.image}
-                alt={p.title}
-              />
-            </figure>
-            <div className="card-body">
-              <h3 className="card-title">{p.title}</h3>
-              <div className="flex items-center">
-                <div className="flex gap-1 items-center text-[#00D390] py-1.5 px-2">
-                  <FaDownload />
-                  <p>{p.downloads}</p>
+            <img
+              className="scale-70 w-30 rounded-2xl"
+              src={p.image}
+              alt={p.title}
+            />
+
+            <div className=" w-full pt-6">
+              <div className="flex justify-between items-center pt-2">
+                <div>
+                  <h3 className="card-title">{p.title}</h3>
+                  <div className="flex flex-col md:flex-row items-center ">
+                    <div className="md:ml-1 flex md:flex-row gap-1 items-center text-[#00D390] m-[-5px]">
+                      <FaDownload />
+                      <p>{p.downloads}</p>
+                    </div>
+                    <p className="text-yellow-400 md:ml-3  ">
+                      ⭐ {p.ratingAvg}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-yellow-400">⭐ {p.ratingAvg}</p>
+                <div className="mr-5">
+                  {" "}
+                  <button
+                    onClick={() => handleUninstall(p.id)}
+                    className="btn mb-[-5px] bg-[#00D390] text-white"
+                  >
+                    Uninstall
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="pr-4 flex items-center gap-3">
-              <button
-                onClick={() => handleUninstall(p.id)}
-                className="btn btn-primary"
-              >
-                Uninstall
-              </button>
             </div>
           </div>
         ))}
