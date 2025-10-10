@@ -1,13 +1,27 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useProducts from "../Hooks/useProducts";
 import { Link } from "react-router";
 import { FaDownload } from "react-icons/fa";
 import noApp from "../assets/App-Error.png";
+import gridSpinner from "../Components/GridSpinner";
+import GridSpinner from "../Components/GridSpinner";
 
 const Apps = () => {
+  const [searching, setSearching] = useState(false);
   const [search, setSearch] = useState("");
   const { apps, loading, error } = useProducts();
   const term = search.trim().toLocaleLowerCase();
+
+  useEffect(() => {
+    if (search.trim() === "") {
+      setSearching(false);
+      return;
+    }
+    setSearching(true);
+    const timer = setTimeout(() => setSearching(false), 800);
+    return () => clearTimeout(timer);
+  }, [search]);
+
   const searchedApps = term
     ? apps.filter((app) => app.title.toLocaleLowerCase().includes(term))
     : apps;
@@ -85,34 +99,40 @@ const Apps = () => {
         </label>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 pt-10 gap-6">
-        {searchedApps.map((app) => (
-          <Link
-            key={app.id}
-            to={`/appDetails/ ${app.id}`}
-            className="card bg-base-100 shadow-sm hover:scale-105 transition ease-in-out"
-          >
-            <figure className="object-cover rounded-2xl p-4 pb-0">
-              <img
-                src={app.image}
-                alt={app.title}
-                className="rounded-xl h-65 w-70"
-              />
-            </figure>
-            <div className="card-body items-center text-center">
-              <h2 className="card-title">{app.title}</h2>
-              <div className="flex gap-40">
-                <div className="flex gap-1 items-center bg-[#F1F5E8] text-[#00D390] py-1.5 px-2 rounded-sm">
-                  <FaDownload />
-                  <p>{app.downloads}</p>
-                </div>
-                <div className="flex gap-1 items-center bg-[#FFF0E1] text-[#FF8811] py-1.5 px-2 rounded-sm">
-                  <span>⭐</span>
-                  <p className=""> {app.ratingAvg}</p>
+        {loading || searching ? (
+          <div className="col-span-full flex justify-center items-center h-64">
+            <GridSpinner show={true} />
+          </div>
+        ) : (
+          searchedApps.map((app) => (
+            <Link
+              key={app.id}
+              to={`/appDetails/${app.id}`}
+              className="card bg-base-100 shadow-sm hover:scale-105 transition ease-in-out"
+            >
+              <figure className="object-cover rounded-2xl p-4 pb-0">
+                <img
+                  src={app.image}
+                  alt={app.title}
+                  className="rounded-xl h-65 w-70"
+                />
+              </figure>
+              <div className="card-body items-center text-center">
+                <h2 className="card-title">{app.title}</h2>
+                <div className="flex gap-40">
+                  <div className="flex gap-1 items-center bg-[#F1F5E8] text-[#00D390] py-1.5 px-2 rounded-sm">
+                    <FaDownload />
+                    <p>{app.downloads}</p>
+                  </div>
+                  <div className="flex gap-1 items-center bg-[#FFF0E1] text-[#FF8811] py-1.5 px-2 rounded-sm">
+                    <span>⭐</span>
+                    <p className=""> {app.ratingAvg}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))
+        )}
       </div>
     </div>
   );

@@ -10,10 +10,11 @@ const useProducts = () => {
     axios("../appData.json")
       .then((data) => {
         setApps(data.data);
-        setLoading(false);
       })
-      .catch((err) => { setError(err); setLoading(false); })
-      .finally(() => setLoading(setLoading));
+      .catch((err) => setError(err))
+      .finally(() => {
+        setTimeout(() => setLoading(false), 300);
+      });
   }, []);
   return { apps, loading, error };
 };

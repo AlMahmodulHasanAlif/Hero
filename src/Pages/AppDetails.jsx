@@ -5,12 +5,15 @@ import RatingsChart from "./RatingsChart";
 import downloadsIcon from "../assets/icon-downloads.png";
 import ratings from "../assets/icon-ratings.png";
 import reviewsIcon from "../assets/icon-review.png";
+import { ToastContainer, toast } from "react-toastify";
+import { div } from "framer-motion/client";
+import Spinner from "../Components/Spinner";
 
 const AppDetails = () => {
   const { id } = useParams();
-  const { apps, loading, error } = useProducts();
-  const app = apps.find((p) => p.id === Number(id));
-  if (loading) return <p>Loading app details</p>;
+  const { apps, loading } = useProducts();
+  const app = apps.find((p) => p.id === Number(id));g
+  if (loading) return <Spinner />;
   const {
     image,
     title,
@@ -27,14 +30,14 @@ const AppDetails = () => {
     if (existingList) {
       const isDuplicate = existingList.some((p) => p.id === app.id);
       if (isDuplicate) {
-        return alert("Already Installed");
+        return toast("Already Installed");
       }
       updateList = [...existingList, app];
     } else {
       updateList.push(app);
     }
     localStorage.setItem("installed", JSON.stringify(updateList));
-    alert("installing");
+    toast("Installing");
   };
   return (
     <div className="px-20 pt-15 bg-gray-100">
@@ -97,6 +100,7 @@ const AppDetails = () => {
       </div>
       <h2 className="font-semibold text-[1.5rem]">Description</h2>
       <p className="text-[#627382] pb-10">{description}</p>
+      <ToastContainer />
     </div>
   );
 };
