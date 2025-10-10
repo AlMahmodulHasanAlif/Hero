@@ -19,12 +19,8 @@ const RatingsChart = ({ ratings }) => {
     .reverse();
 
   return (
-    <ResponsiveContainer width="100%" height={300}>
-      <BarChart
-        layout="vertical"
-        data={chartData}
-        margin={{ top: 20, right: 30, left: 50, bottom: 20 }}
-      >
+    <ResponsiveContainer width="100.5%" height={300}>
+      <BarChart layout="vertical" data={chartData}>
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis type="number" />
         <YAxis dataKey="name" type="category" />

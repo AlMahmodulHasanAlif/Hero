@@ -2,6 +2,9 @@ import React from "react";
 import { useParams } from "react-router";
 import useProducts from "../Hooks/useProducts";
 import RatingsChart from "./RatingsChart";
+import downloadsIcon from "../assets/icon-downloads.png";
+import ratings from "../assets/icon-ratings.png";
+import reviewsIcon from "../assets/icon-review.png";
 
 const AppDetails = () => {
   const { id } = useParams();
@@ -16,6 +19,7 @@ const AppDetails = () => {
     reviews,
     ratingAvg,
     downloads,
+    size,
   } = app;
   const handleInstall = () => {
     let updateList = [];
@@ -33,77 +37,66 @@ const AppDetails = () => {
     alert("installing");
   };
   return (
-    <div>
-      <div className=" bg-base-100 h-77 shadow-sm flex">
-        <figure className="px-2 py-4 bg-gray-100 h-70 max-w-[15rem] object-cover ">
-          <img src={image} alt={title} className="rounded-xl" />
-        </figure>
-        <div className="">
+    <div className="px-20 pt-15 bg-gray-100">
+      <div className="  md:flex gap-5 ">
+        <div>
+          <img
+            src={image}
+            alt={title}
+            className="rounded-xl shadow-sm h-full"
+          />
+        </div>
+        <div className=" flex-1">
           <h2 className="card-title font-bold text-3xl">{title}</h2>
           <p className=" text-[#627382]">
-            Developed By
+            Developed By&nbsp;
             <span className="bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">
               {companyName}
             </span>
           </p>
-
-          <div className="stats shadow">
-            <div className="stat">
-              <div className="stat-figure text-primary">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  className="inline-block h-8 w-8 stroke-current"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                  ></path>
-                </svg>
-              </div>
-              <div className="stat-title">Downloads</div>
-              <div className="stat-value text-primary">{downloads}</div>
+          <div className="py-3">
+            <hr className="text-gray-300" />
+          </div>
+          <div className="md:flex gap-10 pb-2">
+            <div className="">
+              <img className="" src={downloadsIcon} alt="download icon" />
+              <p>Downloads</p>
+              <h2 className="font-bold text-4xl">{downloads}</h2>
             </div>
-
-            <div className="stat">
-              <div className="stat-figure text-secondary">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  className="inline-block h-8 w-8 stroke-current"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  ></path>
-                </svg>
-              </div>
-              <div className="stat-title">Average Ratings</div>
-              <div className="stat-value text-secondary">{ratingAvg}</div>
+            <div className="py-5 md:py-0">
+              <img src={ratings} alt="ratings icon" />
+              <p>Average Ratings</p>
+              <h2 className="font-bold text-4xl">{ratingAvg}</h2>
             </div>
-
-            <div className="stat">
-              <div className="stat-figure text-secondary">
-                <div className="avatar avatar-online"></div>
-              </div>
-              <div className="stat-title">Total Reviews</div>
-              <div className="stat-value">{reviews}</div>
+            <div>
+              <img src={reviewsIcon} alt="review icon" />
+              <p>Total Reviews</p>
+              <h2 className="font-bold text-4xl">{reviews}</h2>
             </div>
           </div>
           <div>
-            <button onClick={() => handleInstall()} className="btn btn-primary">
-              Install
+            <button
+              onClick={() => handleInstall()}
+              className="btn bg-[#00D390] text-white"
+            >
+              Install Now ({size}MB)
             </button>
           </div>
         </div>
       </div>
-            <RatingsChart ratings={app.ratings}/>
+
+      <div className="py-10">
+        <hr className="text-gray-300" />
+      </div>
+      <div className="ml-[-20px]">
+        <h2 className="ml-[20px] font-semibold text-[1.5rem]">Ratings</h2>
+        <RatingsChart ratings={app.ratings} />
+      </div>
+      <div className="py-10">
+        <hr className="text-gray-300" />
+      </div>
+      <h2 className="font-semibold text-[1.5rem]">Description</h2>
+      <p className="text-[#627382] pb-10">{description}</p>
     </div>
   );
 };

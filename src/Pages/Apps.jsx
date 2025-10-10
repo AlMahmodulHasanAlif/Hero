@@ -11,28 +11,30 @@ const Apps = () => {
     ? apps.filter((app) => app.title.toLocaleLowerCase().includes(term))
     : apps;
   return (
-    <div>
-      <div className="flex justify-center flex-col items-center pt-15">
-        <h1 className="font-bold text-[3rem]">Trending Apps</h1>
-        <p className="text-[1.25rem] text-[#627382]">
-          Explore All Trending Apps on the Market developed by us
+    <div className="bg-gray-100">
+      <div className="flex justify-center flex-col items-center pt-15 pb-10">
+        <h1 className="font-bold text-[3rem] w-70 text-center md:w-full">
+          Our All Applications
+        </h1>
+        <p className="text-[1.25rem] text-[#627382] w-70 text-center md:w-full">
+          Explore All Apps on the Market developed by us. We code for Millions
         </p>
       </div>
-      <div className="flex justify-between py-5 items-center px-20">
+      <div className="flex justify-between py-5 items-center px-20 pb-0">
         <h1 className="text-2xl font-semibold">
           ({searchedApps.length}) Apps Found
         </h1>
-        <label>
+        <label className="w-full max-w-xs">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="input"
             type="search"
-            placeholder="Seach Apps"
+            placeholder="🔍 Seach Apps"
           />
         </label>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 p-20 pt-10 gap-6">
         {searchedApps.map((app) => (
           <Link
             key={app.id}
