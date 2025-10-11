@@ -3,10 +3,12 @@ import { FaGithub } from "react-icons/fa";
 import { Link } from "react-router";
 import logo from "../assets/logo.png";
 import { NavLink } from "react-router-dom";
+import Spinner from "./Spinner";
 
 const Navbar = () => {
   return (
     <div className="navbar bg-base-100 shadow-sm px-20">
+      
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">

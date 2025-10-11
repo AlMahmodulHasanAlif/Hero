@@ -3,7 +3,6 @@ import useProducts from "../Hooks/useProducts";
 import { Link } from "react-router";
 import { FaDownload } from "react-icons/fa";
 import noApp from "../assets/App-Error.png";
-import gridSpinner from "../Components/GridSpinner";
 import GridSpinner from "../Components/GridSpinner";
 
 const Apps = () => {

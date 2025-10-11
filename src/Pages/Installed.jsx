@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { FaDownload } from "react-icons/fa";
 import NoApp from "./NoApp";
+import toast, { Toaster } from "react-hot-toast";
 
 const Installed = () => {
   const [sortOrder, setSortOrder] = useState("");
   const [installedApp, setInstalledApp] = useState([]);
+
   useEffect(() => {
     const installedList = JSON.parse(localStorage.getItem("installed"));
     if (installedList) {
@@ -42,21 +44,22 @@ const Installed = () => {
     const existingList = JSON.parse(localStorage.getItem("installed"));
     let updateList = existingList.filter((p) => p.id !== id);
     localStorage.setItem("installed", JSON.stringify(updateList));
-    setInstalledApp(updateList);
+    setTimeout(() => {
+      setInstalledApp(updateList);
+    }, 1000);
   };
   if (installedApp.length < 1) {
     return (
       <div className="text-center bg-gray-100">
         <NoApp />
-        <p className="pb-10 font-semibold text-3xl">
-          No Installed app found
-        </p>
+        <p className="pb-10 font-semibold text-3xl">No Installed app found</p>
       </div>
     );
   }
 
   return (
     <div className="bg-gray-100 px-20">
+      <Toaster />
       <div className="flex justify-center flex-col items-center py-10">
         <h1 className="font-bold text-[3rem]">Your Installed Apps</h1>
         <p className="text-[1.25rem] text-[#627382]">
@@ -106,7 +109,10 @@ const Installed = () => {
                 <div className="mr-5">
                   {" "}
                   <button
-                    onClick={() => handleUninstall(p.id)}
+                    onClick={() => {
+                      handleUninstall(p.id);
+                      toast(`${p.title} Uninstalled`);
+                    }}
                     className="btn mb-[-5px] bg-[#00D390] text-white"
                   >
                     Uninstall

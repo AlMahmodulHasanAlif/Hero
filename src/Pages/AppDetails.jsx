@@ -6,13 +6,12 @@ import downloadsIcon from "../assets/icon-downloads.png";
 import ratings from "../assets/icon-ratings.png";
 import reviewsIcon from "../assets/icon-review.png";
 import { ToastContainer, toast } from "react-toastify";
-import { div } from "framer-motion/client";
 import Spinner from "../Components/Spinner";
 
 const AppDetails = () => {
   const { id } = useParams();
   const { apps, loading } = useProducts();
-  const app = apps.find((p) => p.id === Number(id));g
+  const app = apps.find((p) => p.id === Number(id));
   if (loading) return <Spinner />;
   const {
     image,
@@ -24,20 +23,23 @@ const AppDetails = () => {
     downloads,
     size,
   } = app;
+  const installedList = JSON.parse(localStorage.getItem("installed")) || [];
+  const isInstalled = installedList.some((p) => p.id === app.id);
+
   const handleInstall = () => {
     let updateList = [];
     const existingList = JSON.parse(localStorage.getItem("installed"));
     if (existingList) {
       const isDuplicate = existingList.some((p) => p.id === app.id);
       if (isDuplicate) {
-        return toast("Already Installed");
+        return toast("Already Installed"); 
       }
       updateList = [...existingList, app];
     } else {
       updateList.push(app);
     }
     localStorage.setItem("installed", JSON.stringify(updateList));
-    toast("Installing");
+    toast(`${app.title} Installed on your device`);
   };
   return (
     <div className="px-20 pt-15 bg-gray-100">
@@ -79,10 +81,13 @@ const AppDetails = () => {
           </div>
           <div>
             <button
-              onClick={() => handleInstall()}
-              className="btn bg-[#00D390] text-white"
+              onClick={handleInstall}
+              disabled={isInstalled}
+              className={`btn ${
+                isInstalled ? "bg-gray-400 cursor-not-allowed" : "bg-[#00D390]"
+              } text-white`}
             >
-              Install Now ({size}MB)
+              {isInstalled ? "Installed" : `Install Now (${app.size}MB)`}
             </button>
           </div>
         </div>
